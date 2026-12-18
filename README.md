@@ -27,23 +27,14 @@ Xcode 27.2 or higher is required.
 
 ## Code style
 
-The Xcode project is configured to use 4 spaces for indentation.
-For linting Swift source code, we use [SwiftLint](https://github.com/realm/SwiftLint).
-A configuration for [SwiftFormat](http://github.com/nicklockwood/SwiftFormat) is also included.
-
-To install and run the formatter:
+We use 4 spaces for indentation, [SwiftFormat](https://github.com/nicklockwood/SwiftFormat) for formatting (`.swiftformat`) and [SwiftLint](https://github.com/realm/SwiftLint) for linting (`.swiftlint.yml`). CI runs SwiftLint on every pull request.
 
 ```bash
-brew install swiftformat
-swiftformat .
+brew install swiftformat swiftlint
+swiftformat .      # format; add --lint to only check
+swiftlint --fix    # lint and autocorrect
 ```
 
-To install and run the linter:
-
-```bash
-brew install swiftlint
-swiftlint . --fix
-```
 
 ## App architecture
 
