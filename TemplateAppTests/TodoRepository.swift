@@ -12,8 +12,6 @@ import Foundation
 @testable import TemplateApp
 import Testing
 
-/// Because of default actor isolation on the main target, this suite runs on the main actor, too.
-@MainActor
 struct TodoRepositoryTests {
     @Test func `save todo uses UUID dependency`() {
         let repository = withDependencies {
