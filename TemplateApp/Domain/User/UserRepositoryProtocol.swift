@@ -5,6 +5,7 @@
 //  Copyright © 2024 Q42. All rights reserved.
 //
 
+import Dependencies
 import Foundation
 
 protocol UserRepositoryProtocol: AnyObject, Sendable {
@@ -24,8 +25,6 @@ final class MockUserRepository: UserRepositoryProtocol {
 }
 
 // MARK: - Dependencies
-
-import Dependencies
 
 extension DependencyValues {
     nonisolated var userRepository: UserRepositoryProtocol {

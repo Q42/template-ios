@@ -6,6 +6,7 @@
 //  Copyright © 2026 Q42. All rights reserved.
 //
 
+import Dependencies
 import Foundation
 
 protocol TodoRepositoryProtocol: AnyObject, Sendable {
@@ -19,8 +20,6 @@ final class MockTodoRepository: TodoRepositoryProtocol {
 }
 
 // MARK: - Dependencies
-
-import Dependencies
 
 extension DependencyValues {
     nonisolated var todoRepository: TodoRepositoryProtocol {
