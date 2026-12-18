@@ -17,7 +17,7 @@
       "kind": "remote",
       "repository": "https://github.com/pointfreeco/swift-dependencies.git",
       "version": {
-        "up-to-next-major-version": "1.17.1",
+        "up-to-next-major-version": "1.17.2",
       },
     },
   ],
@@ -206,6 +206,7 @@
     "ONLY_ACTIVE_ARCH[config=Debug]": "YES",
     "PRODUCT_NAME": "$(TARGET_NAME)",
     "SDKROOT": "iphoneos",
+    "STRING_CATALOG_GENERATE_SYMBOLS": "YES",
     "SWIFT_ACTIVE_COMPILATION_CONDITIONS[config=Debug]": "DEBUG $(inherited)",
     "SWIFT_APPROACHABLE_CONCURRENCY": "YES",
     "SWIFT_COMPILATION_MODE[config=Release]": "wholemodule",
@@ -216,6 +217,6 @@
     "TARGETED_DEVICE_FAMILY": "1,2",
     "VALIDATE_PRODUCT[config=Release]": "YES",
   },
-  "last-upgrade": "27.2",
+  "last-upgrade": "27.3",
   "last-swift-update": "27.2",
 }

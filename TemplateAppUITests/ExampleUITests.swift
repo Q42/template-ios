@@ -15,6 +15,8 @@ final class ExampleUITests: XCTestCase {
     @MainActor
     func testRefreshShowsUserEmail() {
         let app = XCUIApplication()
+        // Sets the UserDefaults value, so the onboarding cover doesn't block the screen under test.
+        app.launchArguments = ["-hasCompletedOnboarding", "YES"]
         app.launch()
 
         let homeView = app.otherElements["HomeView"]

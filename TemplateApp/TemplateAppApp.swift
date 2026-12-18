@@ -12,6 +12,7 @@ import SwiftUI
 struct TemplateAppApp: App {
     @Dependency(\.context) var context
     @UIApplicationDelegateAdaptor var appDelegate: TemplateAppAppDelegate
+    @State private var coordinator = AppCoordinator()
 
     init() {
         bootstrap()
@@ -20,6 +21,10 @@ struct TemplateAppApp: App {
     var body: some Scene {
         WindowGroup {
             RootView()
+                .environment(coordinator)
+                .onOpenURL { url in
+                    coordinator.open(url)
+                }
         }
     }
 

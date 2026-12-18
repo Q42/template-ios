@@ -21,6 +21,7 @@ Only basic features that almost all projects use were added to this template:
 - Dependency injection using [swift-dependencies by Pointfree](https://github.com/pointfreeco/swift-dependencies)
 - Localisation using string keys in snake_case
 - Unit tests and UI tests using Salad
+- Tab bar navigation with deep links and an onboarding screen, using an `AppCoordinator`
 - GitHub Actions CI configuration that runs the tests and submits the app to TestFlight
 
 Xcode 27.2 or higher is required.
@@ -68,6 +69,25 @@ Dependency injection (DI) means that objects don't instantiate the objects or co
 This is useful, because it makes code easier to test and easier to change. It promotes good separation of concerns.
 
 We use [Swift Dependencies](https://github.com/pointfreeco/swift-dependencies) by PointFree as a DI container.
+
+### Navigation
+
+One `AppCoordinator` owns the navigation state: the selected tab, a navigation path per tab and the onboarding cover. Views bind to that state, so navigating in code means changing it. The types live in `TemplateApp/Navigation`:
+
+- `AppTab`: the tabs of the root `TabView`. Each tab has its own `NavigationStack`.
+- `Destination`: every screen that can be pushed onto a stack. `appDestinations()` maps each one to its view.
+- `DeepLink`: every place that can be reached from outside the app.
+- `DeepLinkParser`: converts deep links to and from URLs. The `TemplateApp` URL scheme is registered in `Info.plist`.
+
+Everything that enters the app from outside (URLs, notification taps, widgets, App Intents) calls `coordinator.open(_:)`. A deep link selects the tab that owns its destination, replaces that tab's path and closes the onboarding cover without completing it. Try it with:
+
+```bash
+xcrun simctl openurl booted templateapp://settings/about
+```
+
+The app has a single window, so one `AppCoordinator` is shared by the whole app. Supporting multiple windows on iPad would need a coordinator per scene.
+
+Pushes within a tab use `NavigationLink(value:)`. To add a screen, add a `Destination` case and its view in `appDestinations()`. If it needs a link, also add a `DeepLink` case, its URL in `DeepLinkParser` and its landing rule in `AppCoordinator.open(_:)`, each with a test.
 
 ### Modules & libraries
 
