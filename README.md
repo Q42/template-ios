@@ -19,6 +19,7 @@ Only basic features that almost all projects use were added to this template:
 - SwiftUI using the SwiftUI lifecycle with an AppDelegate
 - Implementation of Clean Architecture
 - Dependency injection using the library Factory
+- Localisation using string keys in snake_case
 - Unit tests and UI tests using Salad
 - GitHub Actions CI configuration that runs the tests and submits the app to TestFlight
 

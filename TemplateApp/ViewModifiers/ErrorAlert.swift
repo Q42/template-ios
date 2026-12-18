@@ -11,7 +11,7 @@ import SwiftUI
 extension View {
     /// Presents an alert when an error is present, with custom actions.
     func alert<E: Error, Actions: View>(
-        _ title: LocalizedStringKey,
+        _ title: LocalizedStringResource,
         error: Binding<E?>,
         @ViewBuilder actions: @escaping () -> Actions
     ) -> some View {
@@ -20,9 +20,9 @@ extension View {
 
     /// Presents an alert when an error is present.
     func alert<E: Error>(
-        _ title: LocalizedStringKey,
+        _ title: LocalizedStringResource,
         error: Binding<E?>,
-        buttonTitleKey: LocalizedStringKey = "Ok"
+        buttonTitleKey: LocalizedStringResource = .buttonOk
     ) -> some View {
         modifier(ErrorAlert(error: error, title: title, actions: {
             Button(buttonTitleKey) {
@@ -35,7 +35,7 @@ extension View {
 /// A modifier that presents an alert when an error is present.
 private struct ErrorAlert<E: Error, ActionButton: View>: ViewModifier {
     @Binding var error: E?
-    let title: LocalizedStringKey
+    let title: LocalizedStringResource
     @ViewBuilder let actions: () -> ActionButton
 
     var isPresented: Bool {
@@ -51,7 +51,7 @@ private struct ErrorAlert<E: Error, ActionButton: View>: ViewModifier {
 
 #Preview("Error alert") {
     let error = TemplateAppError(message: "Failed to load all the things")
-    return Text(verbatim: "Preview text")
+    return Text("Preview text")
         .alert("An error occurred", error: .constant(error)) {
             Button("Ok") {}
         }
