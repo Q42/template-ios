@@ -18,38 +18,29 @@ Only basic features that almost all projects use were added to this template:
 
 - SwiftUI using the SwiftUI lifecycle with an AppDelegate
 - Implementation of Clean Architecture
-- Dependency injection using the library Factory
+- Dependency injection using [swift-dependencies by Pointfree](https://github.com/pointfreeco/swift-dependencies)
 - Localisation using string keys in snake_case
 - Unit tests and UI tests using Salad
 - GitHub Actions CI configuration that runs the tests and submits the app to TestFlight
 
-Xcode 26 or higher is required.
+Xcode 27.2 or higher is required.
 
 ## Code style
 
-The Xcode project is configured to use 4 spaces for indentation.
-For linting Swift source code, we use [SwiftLint](https://github.com/realm/SwiftLint).
-A configuration for [SwiftFormat](http://github.com/nicklockwood/SwiftFormat) is also included.
-
-To install and run the formatter:
+We use 4 spaces for indentation, [SwiftFormat](https://github.com/nicklockwood/SwiftFormat) for formatting (`.swiftformat`) and [SwiftLint](https://github.com/realm/SwiftLint) for linting (`.swiftlint.yml`). CI runs SwiftLint on every pull request.
 
 ```bash
-brew install swiftformat
-swiftformat .
+brew install swiftformat swiftlint
+swiftformat .      # format; add --lint to only check
+swiftlint --fix    # lint and autocorrect
 ```
 
-To install and run the linter:
-
-```bash
-brew install swiftlint
-swiftlint . --fix
-```
 
 ## App architecture
 
 ### Core principles
 
-This app is built using SwiftUI and targets iOS 15 and higher. We use SwiftUI as much as possible, but fall back to UIKit views using view(controller) representables where needed.
+This app is built using SwiftUI and targets the Apple-recommended iOS version by default. We use SwiftUI as much as possible, but fall back to UIKit views using view(controller) representables where needed.
 
 We try to stick to the Apple conventions and write idiomatic SwiftUI code. Do things the Apple way. Lean in to the platform instead of fighting it.
 

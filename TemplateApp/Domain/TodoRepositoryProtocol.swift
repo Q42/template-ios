@@ -6,6 +6,7 @@
 //  Copyright © 2026 Q42. All rights reserved.
 //
 
+import Dependencies
 import Foundation
 
 protocol TodoRepositoryProtocol: AnyObject, Sendable {
@@ -20,8 +21,6 @@ final class MockTodoRepository: TodoRepositoryProtocol {
 
 // MARK: - Dependencies
 
-import Dependencies
-
 extension DependencyValues {
     nonisolated var todoRepository: TodoRepositoryProtocol {
         get { self[TodoRepositoryKey.self] }
@@ -29,7 +28,6 @@ extension DependencyValues {
     }
 }
 
-nonisolated private enum TodoRepositoryKey: TestDependencyKey {
+private nonisolated enum TodoRepositoryKey: TestDependencyKey {
     static let testValue: TodoRepositoryProtocol = MockTodoRepository()
 }
-

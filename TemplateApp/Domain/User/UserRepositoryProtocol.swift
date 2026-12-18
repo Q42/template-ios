@@ -5,6 +5,7 @@
 //  Copyright © 2024 Q42. All rights reserved.
 //
 
+import Dependencies
 import Foundation
 
 protocol UserRepositoryProtocol: AnyObject, Sendable {
@@ -14,8 +15,7 @@ protocol UserRepositoryProtocol: AnyObject, Sendable {
 final class MockUserRepository: UserRepositoryProtocol {
     var user: UserModel
 
-    nonisolated
-    init(user: UserModel = UserModel(email: "mock@user.repository.com")) {
+    nonisolated init(user: UserModel = UserModel(email: "mock@user.repository.com")) {
         self.user = user
     }
 
@@ -26,8 +26,6 @@ final class MockUserRepository: UserRepositoryProtocol {
 
 // MARK: - Dependencies
 
-import Dependencies
-
 extension DependencyValues {
     nonisolated var userRepository: UserRepositoryProtocol {
         get { self[UserRepositoryKey.self] }
@@ -35,6 +33,6 @@ extension DependencyValues {
     }
 }
 
-nonisolated private enum UserRepositoryKey: TestDependencyKey {
+private nonisolated enum UserRepositoryKey: TestDependencyKey {
     static let testValue: UserRepositoryProtocol = MockUserRepository()
 }
