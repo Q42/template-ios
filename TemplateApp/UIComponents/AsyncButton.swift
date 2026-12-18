@@ -65,7 +65,7 @@ extension AsyncButton {
 }
 
 extension AsyncButton where Label == Text {
-    init(_ label: LocalizedStringKey,
+    init(_ label: LocalizedStringResource,
          role: ButtonRole? = nil,
          actionOptions: Set<ActionOption> = Set(ActionOption.allCases),
          action: @escaping () async -> Void) {
@@ -105,13 +105,13 @@ extension AsyncButton where Label == Image {
 }
 
 #Preview("Slow action") {
-    AsyncButton(verbatim: "Async Button") {
+    AsyncButton("Async Button") {
         try? await Task.sleep(for: .seconds(3))
     }
 }
 
 #Preview("Fast action") {
-    AsyncButton(verbatim: "Async Button") {
+    AsyncButton("Async Button") {
         try? await Task.sleep(for: .seconds(0.1))
     }
 }

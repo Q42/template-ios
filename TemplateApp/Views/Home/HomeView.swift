@@ -27,7 +27,7 @@ struct HomeView: View {
                 EmptyView()
             }
 
-            Button("Refresh") {
+            Button(.buttonRefresh) {
                 Task {
                     await viewModel.refresh()
                 }
@@ -37,7 +37,7 @@ struct HomeView: View {
         .padding()
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("HomeView")
-        .navigationTitle("Home")
+        .navigationTitle(.homeTitle)
     }
 }
 

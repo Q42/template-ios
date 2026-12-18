@@ -1,18 +1,15 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-    "Home" : {
+    "button_ok" : {
+      "extractionState" : "manual",
       "localizations" : {
-        "nl" : {
+        "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Home"
+            "value" : "Ok"
           }
-        }
-      }
-    },
-    "Ok" : {
-      "localizations" : {
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
@@ -21,12 +18,36 @@
         }
       }
     },
-    "Refresh" : {
+    "button_refresh" : {
+      "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Refresh"
+          }
+        },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vernieuwen"
+          }
+        }
+      }
+    },
+    "home_title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Home"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Home"
           }
         }
       }
