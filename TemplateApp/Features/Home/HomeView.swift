@@ -9,6 +9,7 @@ import SwiftUI
 
 struct HomeView: View {
     @State var viewModel = HomeViewModel()
+    @Environment(AppCoordinator.self) private var coordinator
 
     var body: some View {
         VStack {
@@ -33,6 +34,16 @@ struct HomeView: View {
                 }
             }
             .accessibilityIdentifier("refreshButton")
+
+            Divider()
+
+            NavigationLink("Show item 42", value: Destination.detail(id: "42"))
+                .accessibilityIdentifier("showDetailButton")
+
+            Button("Open About in Settings") {
+                coordinator.open(.about)
+            }
+            .accessibilityIdentifier("openAboutButton")
         }
         .padding()
         .accessibilityElement(children: .contain)
@@ -45,22 +56,26 @@ struct HomeView: View {
     @Previewable @State var viewModel = HomeViewModel()
     viewModel.state = .data(userEmailTitle: "hello@q42.nl")
     return HomeView(viewModel: viewModel)
+        .environment(AppCoordinator())
 }
 
 #Preview("Loading") {
     @Previewable @State var viewModel = HomeViewModel()
     viewModel.state = .loading
     return HomeView(viewModel: viewModel)
+        .environment(AppCoordinator())
 }
 
 #Preview("Empty") {
     @Previewable @State var viewModel = HomeViewModel()
     viewModel.state = .empty
     return HomeView(viewModel: viewModel)
+        .environment(AppCoordinator())
 }
 
 #Preview("Error") {
     @Previewable @State var viewModel = HomeViewModel()
     viewModel.state = .error(TemplateAppError(message: "Example error message"))
     return HomeView(viewModel: viewModel)
+        .environment(AppCoordinator())
 }

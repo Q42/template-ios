@@ -1,5 +1,5 @@
 //
-//  GetUserUseCase.swift
+//  GetUserUseCaseTests.swift
 //  TemplateAppTests
 //
 //  Created by Edwin on 03/06/2026.
